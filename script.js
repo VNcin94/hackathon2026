@@ -29,12 +29,30 @@ const PRODUCTS = [
 ];
 
 const TESTIMONIALS = [
-  { name:'Camila Rodrigues', role:'Mãe do Bernardo, 6 anos', text:'Meu filho adorou os lanches e eu ganhei muito mais praticidade na rotina. Não imagino mais a semana sem a Nutri4Kids!', emoji:'👩' },
-  { name:'Rafael Souza',     role:'Pai da Valentina, 8 anos', text:'A qualidade dos produtos é incrível. A gente sente que foi feito com carinho. Minha filha pede sempre o Brownie Saudável.', emoji:'👨' },
-  { name:'Fernanda Lima',    role:'Mãe do Enzo, 5 anos e Ana, 9 anos', text:'Tenho dois filhos com preferências diferentes e a Nutri4Kids atende os dois muito bem. O atendimento é nota 10!', emoji:'👩' },
-  { name:'Gustavo Martins',  role:'Pai do Pedro, 7 anos', text:'Minha preocupação com alimentação do meu filho diminuiu muito. Sei que ele está comendo bem mesmo nos dias mais corridos.', emoji:'👨' },
-  { name:'Juliana Costa',    role:'Mãe da Sofia, 4 anos', text:'A Nutri4Kids foi a solução que eu precisava. Rápido, saudável e minha filha ama. O Suco de Morango é o favorito dela!', emoji:'👩' },
-  { name:'Marcelo Alves',    role:'Pai do Lucas, 10 anos', text:'Produto de altíssima qualidade. Percebi que meu filho está mais disposto na escola desde que começamos a pedir. Recomendo!', emoji:'👨' },
+  {
+    text: "Como mãe do Gabriel, sou muito grata por todo o cuidado com a alimentação dele. Além de receber refeições saudáveis, variadas e preparadas com muito carinho, ele adora a comida e os lanchinhos. Percebi também uma melhora significativa no funcionamento do intestino dele depois que passou a consumir os lanches da manhã e da tarde, o que era uma dificuldade que enfrentávamos.",
+    name: "Ana Carolina",
+    role: "Mãe do Gabriel",
+    emoji: "👩"
+  },
+  {
+    text: "Eu conheci a Nutri4Kids e o que mais me encantou foi a proposta de uma alimentação saudável e natural. Muito competente e responsável, a empresa ajuda nos cuidados práticos com as nossas crianças.",
+    name: "Silviane",
+    role: "Mãe",
+    emoji: "👩‍👧"
+  },
+  {
+    text: "Aqui na TECHERS temos uma lanchonete e os produtos da Nutri4Kids são nossas opções saudáveis e ao mesmo tempo muito gostosas. Os alunos amam!",
+    name: "Danielle",
+    role: "Diretora TECHERS",
+    emoji: "👩‍💼"
+  },
+  {
+    text: "Minha filha era super difícil para comer e desde que começou com os lanches da Nutri4Kids mudou completamente. Agora ela pede ela mesma! Recomendo demais para todas as mães.",
+    name: "Fernanda Lima",
+    role: "Mãe da Isabela",
+    emoji: "👩‍👦"
+  },
 ];
 
 const DAYS = ['Segunda','Terça','Quarta','Quinta','Sexta'];
@@ -542,20 +560,17 @@ function setSlide(index) {
   if(!track) return;
   const cards = track.querySelectorAll('.testimonial-card');
   if(cards.length === 0) return;
-  
+
+  const total = TESTIMONIALS.length;
+  slideIndex = ((index % total) + total) % total; // loop infinito sem travar
+
   const w = cards[0].offsetWidth + 24;
-  const maxIndex = Math.max(0, TESTIMONIALS.length - Math.floor(track.parentElement.offsetWidth / w));
-  slideIndex = Math.max(0, Math.min(index, maxIndex));
   track.style.transform = `translateX(-${slideIndex * w}px)`;
   document.querySelectorAll('.carousel-dot').forEach((d, i) => d.classList.toggle('active', i === slideIndex));
 }
 
-function nextSlide() { setSlide(slideIndex + 1); }
-function prevSlide() { setSlide(slideIndex - 1); }
-function goSlide(i) { setSlide(i); }
-
 // auto-play
-setInterval(() => { setSlide(slideIndex + 1 >= TESTIMONIALS.length ? 0 : slideIndex + 1); }, 5000);
+setInterval(() => setSlide(slideIndex + 1), 5000);
 
 /* ============================================================
    DRAWERS
