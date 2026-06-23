@@ -595,12 +595,11 @@ function closeAllDrawers(restoreScroll = true) {
    MOBILE MENU
    ============================================================ */
 function toggleMobileMenu() {
-  // simple: scroll to top on mobile
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  navScrollTo('inicio');
 }
-function scrollTo(id) { 
-    const el = document.getElementById(id);
-    if(el) el.scrollIntoView({ behavior:'smooth' }); 
+function navScrollTo(id) {
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: 'smooth' });
 }
 
 /* ============================================================
